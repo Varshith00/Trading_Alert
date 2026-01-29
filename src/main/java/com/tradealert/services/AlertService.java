@@ -34,7 +34,7 @@ public class AlertService {
     }
 
     public void triggerAlert(Rule rule, double price) {
-        Alert alert = createAlert(rule, price);
+        createAlert(rule, price);
         String message = formatAlertMessage(rule, price);
         notifier.sendNotification(message);
     }
@@ -44,8 +44,7 @@ public class AlertService {
     }
 
     private String formatAlertMessage(Rule rule, double price) {
-        return String.format(
-            "🚨 Alert: %s is %s %.2f (current: %.2f)",
+        return "🚨 Alert: %s is %s %.2f (current: %.2f)".formatted(
             rule.symbol(),
             rule.condition(),
             rule.threshold(),

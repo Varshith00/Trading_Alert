@@ -76,8 +76,7 @@ public class YFinancePriceProvider implements PriceProvider {
     }
 
     private Double fetchFromStooq(String symbol) {
-        String url = String.format(
-            "https://stooq.pl/q/l/?s=%s.us&f=sd2t2ohlcv&h&e=csv",
+        String url = "https://stooq.pl/q/l/?s=%s.us&f=sd2t2ohlcv&h&e=csv".formatted(
             symbol.toLowerCase()
         );
         Request request = new Request.Builder().url(url).build();

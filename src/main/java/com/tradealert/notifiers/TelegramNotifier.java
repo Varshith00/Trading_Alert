@@ -7,8 +7,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.concurrent.TimeUnit;
 
 @Component
@@ -33,12 +31,10 @@ public class TelegramNotifier implements Notifier {
             return;
         }
 
-        String url = String.format(
-            "https://api.telegram.org/bot%s/sendMessage",
+        String url = "https://api.telegram.org/bot%s/sendMessage".formatted(
             config.getBotToken()
         );
 
-        String encodedMessage = URLEncoder.encode(message, StandardCharsets.UTF_8);
         RequestBody body = new FormBody.Builder()
             .add("chat_id", config.getChatId())
             .add("text", message)
